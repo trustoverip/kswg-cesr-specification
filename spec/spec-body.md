@@ -689,6 +689,8 @@ For 64-byte signatures, the Ed25519 and ECDSA secp256k1 schemes have entries in 
 
 A new signature scheme based on Ed448 with 114-byte signatures is also supported. These signatures have a pad size of zero, so they require a four-character text code. The first character is the selector `0`, the second character is the type with 64 values, and the last two characters each provide a one-character index as a Base64 encoded integer with 64 different values. A big Version code consumes eight characters with one character for the selector, one for the type, and three for each of the dual indices.
 
+ECDSA signatures on the NIST P-384 (secp384r1) and P-521 (secp521r1) curves are 96 and 132 bytes: the fixed-size, big-endian concatenation of r and s. Like Ed448 signatures, they have a pad size of zero and use the same two schemes: a four-character code with the selector `0` and a one-character Index and Ondex, and an eight-character big code with the selector `3` and a three-character Index and Ondex. Each curve has a dual-indexed code and a current-only code in both.
+
 Post-quantum signatures are much larger, and their raw sizes fall in all three residues modulo 3. The schemes above have no lead bytes, so they can encode only a signature whose raw size is congruent to 0 or 1 modulo 3; ML-DSA-44 and SLH-DSA at the 128s and 256s levels are congruent to 2. The `8` and `9` schemes close that gap. Each is an eight-character code with one selector character, one type character, and a three-character Index and Ondex, like the `3` scheme, but with one and two lead bytes respectively, in the same way that the `2` and `3` selectors of the basic four-character fixed tables add lead bytes to the `1` scheme. The selector for a post-quantum indexed signature is therefore not a matter of choice: `3` for a raw size that is a multiple of 3, `8` for a raw size congruent to 2 modulo 3, and `9` for a raw size congruent to 1 modulo 3. Post-quantum indexed signature codes MUST use these three eight-character schemes and MUST NOT use the two-, four-, or six-character schemes. The reasoning matches the policy for the basic tables: eight characters instead of four add a negligible fraction to a signature of at least 2,420 bytes, and three-character indices accommodate key lists of up to 262,144 keys. As for Ed448, each post-quantum scheme has a dual-indexed code and a current-only code.
 
 ##### Indexed code table
@@ -972,8 +974,8 @@ A compliant KERI/ACDC genus MUST have the following codes in its Primitive and C
 |     `H`    | SHA3-256 Digest                   |      1      |              |      44      |
 |     `I`    | SHA2-256 Digest                   |      1      |              |      44      |
 |     `J`    | Seed of ECDSA secp256k1 private key |      1      |              |      44      |
-|     `K`    | Seed of Ed448 private key         |      1      |              |      76      |
-|     `L`    | X448 public encryption key        |      1      |              |      76      |
+|     `K`    | X448 private key seed, 56 bytes (the Ed448 seed, 57 bytes, is `1AAd`) |      1      |              |      76      |
+|     `L`    | X448 public key, 56 bytes         |      1      |              |      76      |
 |     `M`    | Short number 2-byte b2            |      1      |              |       4      |
 |     `N`    | Big number 8-byte b2              |      1      |              |       12     |
 |     `O`    | X25519 private decryption key/seed may be converted from Ed25519 key/seed     |      1      |              |       44     |
@@ -1037,6 +1039,11 @@ A compliant KERI/ACDC genus MUST have the following codes in its Primitive and C
 |   `1AAa`   | Seed of SLH-DSA-SHA2-256s private key [[FIPS205](#FIPS205)] |      4      |              |      132      |
 |   `1AAb`   | Seed of SLH-DSA-SHAKE-256s private key [[FIPS205](#FIPS205)] |      4      |              |      132      |
 |   `1AAc`   | ML-DSA-87 non-transferable public verification key [[FIPS204](#FIPS204)] |      4      |              |      3460      |
+|   `1AAd`   | Ed448 private key seed, 57 bytes [[RFC8032](#RFC8032)] |      4      |              |      80      |
+|   `1AAe`   | ECDSA secp384r1 private key seed (scalar) [[FIPS186-5](#FIPS186-5)] |      4      |              |      68      |
+|   `1AAf`   | ECDSA secp384r1 signature [[FIPS186-5](#FIPS186-5)] |      4      |              |      132      |
+|   `1AAg`   | ECDSA secp521r1 private key seed (scalar) [[FIPS186-5](#FIPS186-5)] |      4      |              |      92      |
+|   `1AAh`   | ECDSA secp521r1 signature [[FIPS186-5](#FIPS186-5)] |      4      |              |      180      |
 |            |  Basic Four Character Codes with 1 Lead Byte  |             |              |              |
 |   `2AAA`   | ML-DSA-44 signature [[FIPS204](#FIPS204)] |      4      |              |      3232      |
 |   `2AAB`   | Seed of ML-DSA-44 private key [[FIPS204](#FIPS204)] |      4      |              |      48      |
@@ -1059,6 +1066,10 @@ A compliant KERI/ACDC genus MUST have the following codes in its Primitive and C
 |   `3AAD`   | SLH-DSA-SHAKE-256s public verification key [[FIPS205](#FIPS205)] |      4      |              |      92      |
 |   `3AAE`   | X-Wing public encapsulation key [[XWING](#XWING)] |      4      |              |      1628      |
 |   `3AAF`   | ML-DSA-44 non-transferable public verification key [[FIPS204](#FIPS204)] |      4      |              |      1756      |
+|   `3AAG`   | ECDSA secp384r1 public verification key, basic derivation [[SEC1](#SEC1)] |      4      |              |      72      |
+|   `3AAH`   | ECDSA secp384r1 non-transferable public verification key, basic derivation [[SEC1](#SEC1)] |      4      |              |      72      |
+|   `3AAI`   | ECDSA secp521r1 public verification key, basic derivation [[SEC1](#SEC1)] |      4      |              |      96      |
+|   `3AAJ`   | ECDSA secp521r1 non-transferable public verification key, basic derivation [[SEC1](#SEC1)] |      4      |              |      96      |
 |            |  Variable Raw Size Codes  |             |              |              |
 |   `1AAO`   | Escape code for escaping special map field values |      4      |              |      4      |
 |   `1AAP`   | Empty value for nonce or string |      4      |              |      4      |
@@ -1144,6 +1155,10 @@ A compliant KERI/ACDC genus MUST have the following codes in its contextual inde
 |           | Indexed Four Character Codes       |             |              |              |              |
 |   `0A##`  | Ed448 indexed signature  dual          |      4      |       1      |       1      |      156     |
 |   `0B##`  | Ed448 indexed signature current only   |      4      |       1      |       1      |      156     |
+|   `0C##`  | ECDSA secp384r1 indexed signature dual |      4      |       1      |       1      |      132     |
+|   `0D##`  | ECDSA secp384r1 indexed signature current only |      4      |       1      |       1      |      132     |
+|   `0E##`  | ECDSA secp521r1 indexed signature dual |      4      |       1      |       1      |      180     |
+|   `0F##`  | ECDSA secp521r1 indexed signature current only |      4      |       1      |       1      |      180     |
 |           | Indexed Six Character Codes        |             |              |              |              |
 | `2A####`  | Ed25519 indexed sig big dual           |      6      |       2      |       2      |      92      |
 | `2B####`  | Ed25519 indexed sig big current only   |      6      |       2      |       2      |      92      |
@@ -1158,6 +1173,10 @@ A compliant KERI/ACDC genus MUST have the following codes in its contextual inde
 |`3F######` | SLH-DSA-SHA2-192s indexed signature big current only |      8      |       3      |       3      |      21640     |
 |`3G######` | SLH-DSA-SHAKE-192s indexed signature big dual |      8      |       3      |       3      |      21640     |
 |`3H######` | SLH-DSA-SHAKE-192s indexed signature big current only |      8      |       3      |       3      |      21640     |
+|`3I######` | ECDSA secp384r1 indexed signature big dual |      8      |       3      |       3      |      136     |
+|`3J######` | ECDSA secp384r1 indexed signature big current only |      8      |       3      |       3      |      136     |
+|`3K######` | ECDSA secp521r1 indexed signature big dual |      8      |       3      |       3      |      184     |
+|`3L######` | ECDSA secp521r1 indexed signature big current only |      8      |       3      |       3      |      184     |
 |           | Indexed Eight Character Codes with 1 Lead Byte |             |              |              |              |
 |`8A######` | ML-DSA-44 indexed signature big dual |      8      |       3      |       3      |      3236     |
 |`8B######` | ML-DSA-44 indexed signature big current only |      8      |       3      |       3      |      3236     |
@@ -1604,6 +1623,14 @@ No code in this specification encodes a digest of a post-quantum public key as a
 
 Controller and witness signatures on KERI events are carried in indexed signature groups. The indexed code table therefore also defines indexed signature codes for every post-quantum signature scheme, using the eight-character indexed schemes described under Indexed codes, so that a post-quantum key can sign through the same path as any other key.
 
+### ECDSA on the P-384 and P-521 curves
+
+Some deployments must keep their keys on the NIST P-384 or P-521 curves [[FIPS186-5](#FIPS186-5)], as many hardware security modules and government profiles require. The tables in Annex A define codes for them alongside secp256k1 and secp256r1.
+
+The private key seed is the private scalar d, big-endian: 48 bytes for P-384 and 66 bytes for P-521, as `Q` is for secp256r1. A public key is the SEC1 compressed point [[SEC1](#SEC1)]: 49 and 67 bytes. A signature is the fixed-size r and s concatenated, each big-endian at the scalar's size: 96 and 132 bytes. The message is hashed with SHA-384 for P-384 and SHA-512 for P-521, the usual pairings for those curves. A verifier MUST accept either value of s, as common ECDSA implementations do. A signer SHOULD produce the low value of s.
+
+The seeds and signatures have a raw size that is a multiple of 3, so they take codes in the basic four-character table. The public keys have a raw size congruent to 1 modulo 3, so they take codes in the four-character table with two lead bytes. They could instead take two-character codes, but that table is scarce, and a four-character code adds little to a key of 49 or 67 bytes.
+
 ## Bibliography
 
 ### Normative section
@@ -1637,6 +1664,12 @@ Controller and witness signatures on KERI events are carried in indexed signatur
 <a id="FIPS205">27</a><a id="ref27"></a>. FIPS 205, Stateless Hash-Based Digital Signature Standard. National Institute of Standards and Technology, August 2024. https://doi.org/10.6028/NIST.FIPS.205
 
 <a id="XWING">28</a><a id="ref28"></a>. X-Wing: general-purpose hybrid post-quantum KEM. D. Connolly, P. Schwabe, B. Westerbaan. IETF Internet-Draft draft-connolly-cfrg-xwing-kem. https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem/
+
+<a id="FIPS186-5">29</a><a id="ref29"></a>. FIPS 186-5, Digital Signature Standard (DSS). National Institute of Standards and Technology, February 2023. https://doi.org/10.6028/NIST.FIPS.186-5
+
+<a id="SEC1">30</a><a id="ref30"></a>. SEC 1: Elliptic Curve Cryptography, Version 2.0. Standards for Efficient Cryptography Group, May 2009. https://www.secg.org/sec1-v2.pdf
+
+<a id="RFC8032">31</a><a id="ref31"></a>. RFC 8032, Edwards-Curve Digital Signature Algorithm (EdDSA). S. Josefsson, I. Liusvaara, January 2017. https://www.rfc-editor.org/rfc/rfc8032
 
 ### Informative section
 
