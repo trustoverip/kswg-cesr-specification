@@ -790,9 +790,11 @@ The one- and two-character code tables are a scarce resource. The one-character 
 
 Which of the three four-character fixed tables a given Primitive occupies is not a matter of choice. It is determined by the raw size of the Primitive modulo 3, because the encoding MUST align on a 24-bit boundary. A Primitive whose raw size is a multiple of 3 requires no lead bytes and uses the `1` selector. A raw size congruent to 2 modulo 3 requires one lead byte and uses the `2` selector. A raw size congruent to 1 modulo 3 requires two lead bytes and uses the `3` selector. Consequently, the Primitives belonging to a single algorithm are commonly distributed across more than one table, in the same way that an Ed25519 public verification key uses the one-character code `D` while an Ed25519 signature uses the two-character code `0B`.
 
-NIST finalized its first three post-quantum cryptography standards in August 2024: ML-KEM (FIPS 203) [[FIPS203](#FIPS203)], ML-DSA (FIPS 204) [[FIPS204](#FIPS204)], and SLH-DSA (FIPS 205) [[FIPS205](#FIPS205)]. The tables below define codes for the two of these that are signature schemes, ML-DSA and SLH-DSA. ML-KEM is a key-encapsulation mechanism rather than a signature scheme; codes for it are not defined here and are left to a later version. A further signature standard, FN-DSA (FIPS 206), based on the Falcon algorithm, had not been published as of this writing. Codes for it are expected to be added once its parameters and encodings are final.
+NIST finalized its first three post-quantum cryptography standards in August 2024: ML-KEM (FIPS 203) [[FIPS203](#FIPS203)], ML-DSA (FIPS 204) [[FIPS204](#FIPS204)], and SLH-DSA (FIPS 205) [[FIPS205](#FIPS205)]. The tables below define codes for the two of these that are signature schemes, ML-DSA and SLH-DSA, and for the public encapsulation key of ML-KEM-768, a key-encapsulation mechanism. They also define codes for X-Wing [[XWING](#XWING)], a hybrid key-encapsulation mechanism that combines ML-KEM-768 with X25519, and for the HPKE Base ciphers it produces. A further signature standard, FN-DSA (FIPS 206), based on the Falcon algorithm, had not been published as of this writing. Codes for it are expected to be added once its parameters and encodings are final.
 
 Where an algorithm family defines many parameter sets, only a subset is admitted. Admitting every variant of an algorithm invites the use of variants that have received little implementation scrutiny, which weakens rather than strengthens the security of the ecosystem. FIPS 205 defines twelve SLH-DSA parameter sets, comprising two hash families, three security levels, and a small-signature (`s`) and fast-signing (`f`) variant at each level. Only the six `s` parameter sets have entries below. The `f` variants trade roughly a factor of two to three in signature size for signing speed, which is the wrong trade for a protocol whose signatures are transmitted and archived far more often than they are generated.
+
+An ML-DSA public key is too long to serve as a basic prefix, so an identifier with an ML-DSA key has a self-addressing prefix. A non-transferable identifier of that kind, such as a witness, still needs its key list to say that the key is non-transferable, as the `B`, `1AAA`, `1AAC` and `1AAI` codes do for the other signature schemes. Each ML-DSA parameter set therefore has a non-transferable public key code as well as a transferable one.
 
 ### Table format
 
@@ -1034,6 +1036,7 @@ A compliant KERI/ACDC genus MUST have the following codes in its Primitive and C
 |   `1AAZ`   | Seed of SLH-DSA-SHAKE-192s private key [[FIPS205](#FIPS205)] |      4      |              |      100      |
 |   `1AAa`   | Seed of SLH-DSA-SHA2-256s private key [[FIPS205](#FIPS205)] |      4      |              |      132      |
 |   `1AAb`   | Seed of SLH-DSA-SHAKE-256s private key [[FIPS205](#FIPS205)] |      4      |              |      132      |
+|   `1AAc`   | ML-DSA-87 non-transferable public verification key [[FIPS204](#FIPS204)] |      4      |              |      3460      |
 |            |  Basic Four Character Codes with 1 Lead Byte  |             |              |              |
 |   `2AAA`   | ML-DSA-44 signature [[FIPS204](#FIPS204)] |      4      |              |      3232      |
 |   `2AAB`   | Seed of ML-DSA-44 private key [[FIPS204](#FIPS204)] |      4      |              |      48      |
@@ -1046,11 +1049,16 @@ A compliant KERI/ACDC genus MUST have the following codes in its Primitive and C
 |   `2AAI`   | SLH-DSA-SHAKE-128s signature [[FIPS205](#FIPS205)] |      4      |              |      10480      |
 |   `2AAJ`   | SLH-DSA-SHA2-256s signature [[FIPS205](#FIPS205)] |      4      |              |      39728      |
 |   `2AAK`   | SLH-DSA-SHAKE-256s signature [[FIPS205](#FIPS205)] |      4      |              |      39728      |
+|   `2AAL`   | X-Wing private decapsulation key seed [[XWING](#XWING)] |      4      |              |      48      |
+|   `2AAM`   | ML-KEM-768 public encapsulation key [[FIPS203](#FIPS203)] |      4      |              |      1584      |
+|   `2AAN`   | ML-DSA-65 non-transferable public verification key [[FIPS204](#FIPS204)] |      4      |              |      2608      |
 |            |  Basic Four Character Codes with 2 Lead Bytes  |             |              |              |
 |   `3AAA`   | ML-DSA-44 public verification key [[FIPS204](#FIPS204)] |      4      |              |      1756      |
 |   `3AAB`   | ML-DSA-87 signature [[FIPS204](#FIPS204)] |      4      |              |      6176      |
 |   `3AAC`   | SLH-DSA-SHA2-256s public verification key [[FIPS205](#FIPS205)] |      4      |              |      92      |
 |   `3AAD`   | SLH-DSA-SHAKE-256s public verification key [[FIPS205](#FIPS205)] |      4      |              |      92      |
+|   `3AAE`   | X-Wing public encapsulation key [[XWING](#XWING)] |      4      |              |      1628      |
+|   `3AAF`   | ML-DSA-44 non-transferable public verification key [[FIPS204](#FIPS204)] |      4      |              |      1756      |
 |            |  Variable Raw Size Codes  |             |              |              |
 |   `1AAO`   | Escape code for escaping special map field values |      4      |              |      4      |
 |   `1AAP`   | Empty value for nonce or string |      4      |              |      4      |
@@ -1096,6 +1104,24 @@ A compliant KERI/ACDC genus MUST have the following codes in its Primitive and C
 |   `7AAH`   | Decimal number string big lead size 0 |      8      |      4        |            |
 |   `8AAH`   | Decimal number string big lead size 1 |      8      |      4        |            |
 |   `9AAH`   | Decimal number string big lead size 2 |      8      |      4        |            |
+|   `4I`     | X-Wing HPKE Base cipher bytes of sniffable plaintext lead size 0 |      4      |      2        |            |
+|   `5I`     | X-Wing HPKE Base cipher bytes of sniffable plaintext lead size 1 |      4      |      2        |            |
+|   `6I`     | X-Wing HPKE Base cipher bytes of sniffable plaintext lead size 2 |      4      |      2        |            |
+|   `7AAI`   | X-Wing HPKE Base cipher bytes of sniffable plaintext big lead size 0 |      8      |      4        |            |
+|   `8AAI`   | X-Wing HPKE Base cipher bytes of sniffable plaintext big lead size 1 |      8      |      4        |            |
+|   `9AAI`   | X-Wing HPKE Base cipher bytes of sniffable plaintext big lead size 2 |      8      |      4        |            |
+|   `4J`     | X-Wing HPKE Base cipher bytes of QB64 plaintext lead size 0 |      4      |      2        |            |
+|   `5J`     | X-Wing HPKE Base cipher bytes of QB64 plaintext lead size 1 |      4      |      2        |            |
+|   `6J`     | X-Wing HPKE Base cipher bytes of QB64 plaintext lead size 2 |      4      |      2        |            |
+|   `7AAJ`   | X-Wing HPKE Base cipher bytes of QB64 plaintext big lead size 0 |      8      |      4        |            |
+|   `8AAJ`   | X-Wing HPKE Base cipher bytes of QB64 plaintext big lead size 1 |      8      |      4        |            |
+|   `9AAJ`   | X-Wing HPKE Base cipher bytes of QB64 plaintext big lead size 2 |      8      |      4        |            |
+|   `4K`     | X-Wing HPKE Base cipher bytes of QB2 plaintext lead size 0 |      4      |      2        |            |
+|   `5K`     | X-Wing HPKE Base cipher bytes of QB2 plaintext lead size 1 |      4      |      2        |            |
+|   `6K`     | X-Wing HPKE Base cipher bytes of QB2 plaintext lead size 2 |      4      |      2        |            |
+|   `7AAK`   | X-Wing HPKE Base cipher bytes of QB2 plaintext big lead size 0 |      8      |      4        |            |
+|   `8AAK`   | X-Wing HPKE Base cipher bytes of QB2 plaintext big lead size 1 |      8      |      4        |            |
+|   `9AAK`   | X-Wing HPKE Base cipher bytes of QB2 plaintext big lead size 2 |      8      |      4        |            |
 
 ::: note Count Length of KERI protocol genus/version codes in --AAACAA
 \*Similar to the table above, these represent *specific* instantiations of the protocol genus codes so their count lengths are 0.
@@ -1609,6 +1635,8 @@ Controller and witness signatures on KERI events are carried in indexed signatur
 <a id="FIPS204">26</a><a id="ref26"></a>. FIPS 204, Module-Lattice-Based Digital Signature Standard. National Institute of Standards and Technology, August 2024. https://doi.org/10.6028/NIST.FIPS.204
 
 <a id="FIPS205">27</a><a id="ref27"></a>. FIPS 205, Stateless Hash-Based Digital Signature Standard. National Institute of Standards and Technology, August 2024. https://doi.org/10.6028/NIST.FIPS.205
+
+<a id="XWING">28</a><a id="ref28"></a>. X-Wing: general-purpose hybrid post-quantum KEM. D. Connolly, P. Schwabe, B. Westerbaan. IETF Internet-Draft draft-connolly-cfrg-xwing-kem. https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem/
 
 ### Informative section
 
