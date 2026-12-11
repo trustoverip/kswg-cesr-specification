@@ -1153,7 +1153,7 @@ These notes are informative. They describe the encodings of the reference implem
   - the public key is the SEC 1 compressed point [[SEC1](#SEC1)] (49 and 67 bytes);
   - a signature is the fixed-size concatenation r‖s (96 and 132 bytes);
   - messages are hashed with SHA-384 for P-384 and SHA-512 for P-521;
-  - verifiers MUST accept either value of s, and signers SHOULD produce low s.
+  - whether s must be canonical (low) is left to issue #187, which covers every ECDSA code.
 - **ML-DSA** [[FIPS204](#FIPS204)]: the private key seed is the 32-byte seed ξ from which FIPS 204 derives the key pair. Signatures are pure ML-DSA with an empty context: 2420, 3309 and 4627 bytes for ML-DSA-44, -65 and -87. Each parameter set has a transferable and a non-transferable public key code.
 
 #### Examples
