@@ -958,8 +958,8 @@ A compliant KERI/ACDC genus MUST have the following codes in its Primitive and C
 |     `H`    | SHA3-256 Digest                   |      1      |              |      44      |
 |     `I`    | SHA2-256 Digest                   |      1      |              |      44      |
 |     `J`    | Seed of ECDSA secp256k1 private key |      1      |              |      44      |
-|     `K`    | Seed of Ed448 private key         |      1      |              |      76      |
-|     `L`    | X448 public encryption key        |      1      |              |      76      |
+|     `K`    | X448 private key seed, 56 bytes (the Ed448 seed, 57 bytes, is `1AAQ`) |      1      |              |      76      |
+|     `L`    | X448 public key, 56 bytes        |      1      |              |      76      |
 |     `M`    | Short number 2-byte b2            |      1      |              |       4      |
 |     `N`    | Big number 8-byte b2              |      1      |              |       12     |
 |     `O`    | X25519 private decryption key/seed may be converted from Ed25519 key/seed     |      1      |              |       44     |
@@ -991,10 +991,10 @@ A compliant KERI/ACDC genus MUST have the following codes in its Primitive and C
 |    `0M`    | Tag6 6 B64 encoded chars for for special values  |      2      |      6        |       8     |
 |    `0N`    | Tag9 9 B64 encoded chars + 1 prepad for special values |      2      |       10       |       12     |
 |    `0O`    | Tag10 10 B64 encoded chars for special values |      2      |      10        |       12     |
-|    `0P`    | Gram Head Neck |      2      |      22        |       32     |
-|    `0Q`    | Gram Head |      2      |      22        |       28     |
-|    `0R`    | Gram Head AID Neck |      2      |      22        |       76     |
-|    `0S`    | Gram Head AID |      2      |      22        |       72     |
+|    `0P`    | ECDSA secp384r1 non-transferable public verification key, SEC 1 compressed [[FIPS186-5](#FIPS186-5)], [[SEC1](#SEC1)] |      2      |              |       68     |
+|    `0Q`    | ECDSA secp384r1 public verification key, SEC 1 compressed [[FIPS186-5](#FIPS186-5)], [[SEC1](#SEC1)] |      2      |              |       68     |
+|    `0R`    | ECDSA secp521r1 non-transferable public verification key, SEC 1 compressed [[FIPS186-5](#FIPS186-5)], [[SEC1](#SEC1)] |      2      |              |       92     |
+|    `0S`    | ECDSA secp521r1 public verification key, SEC 1 compressed [[FIPS186-5](#FIPS186-5)], [[SEC1](#SEC1)] |      2      |              |       92     |
 |            |  Basic Four Character Codes   |             |              |              |
 |   `1AAA`   | ECDSA secp256k1 non-transferable prefix public verification key   |      4      |              |      48      |
 |   `1AAB`   | ECDSA secp256k1 public verification or encryption key |      4      |              |      48      |
@@ -1013,6 +1013,25 @@ A compliant KERI/ACDC genus MUST have the following codes in its Primitive and C
 |            |  Variable Raw Size Codes  |             |              |              |
 |   `1AAO`   | Escape code for escaping special map field values |      4      |              |      4      |
 |   `1AAP`   | Empty value for nonce or string |      4      |              |      4      |
+|   `1AAQ`   | Ed448 private key seed, 57 bytes [[RFC8032](#RFC8032)] |      4      |              |      80      |
+|   `1AAR`   | ECDSA secp384r1 private key seed (scalar) [[FIPS186-5](#FIPS186-5)] |      4      |              |      68      |
+|   `1AAS`   | ECDSA secp384r1 signature [[FIPS186-5](#FIPS186-5)] |      4      |              |      132      |
+|   `1AAT`   | ECDSA secp521r1 private key seed (scalar) [[FIPS186-5](#FIPS186-5)] |      4      |              |      92      |
+|   `1AAU`   | ECDSA secp521r1 signature [[FIPS186-5](#FIPS186-5)] |      4      |              |      180      |
+|   `1AAV`   | ML-DSA-65 signature [[FIPS204](#FIPS204)] |      4      |              |      4416      |
+|   `1AAW`   | ML-DSA-87 non-transferable public verification key [[FIPS204](#FIPS204)] |      4      |              |      3460      |
+|   `1AAX`   | ML-DSA-87 public verification key [[FIPS204](#FIPS204)] |      4      |              |      3460      |
+|            |  Basic Four Character Codes with 1 Lead Byte  |             |              |              |
+|   `2AAA`   | ML-DSA-44 private key seed [[FIPS204](#FIPS204)] |      4      |              |      48      |
+|   `2AAB`   | ML-DSA-44 signature [[FIPS204](#FIPS204)] |      4      |              |      3232      |
+|   `2AAC`   | ML-DSA-65 private key seed [[FIPS204](#FIPS204)] |      4      |              |      48      |
+|   `2AAD`   | ML-DSA-65 non-transferable public verification key [[FIPS204](#FIPS204)] |      4      |              |      2608      |
+|   `2AAE`   | ML-DSA-65 public verification key [[FIPS204](#FIPS204)] |      4      |              |      2608      |
+|   `2AAF`   | ML-DSA-87 private key seed [[FIPS204](#FIPS204)] |      4      |              |      48      |
+|            |  Basic Four Character Codes with 2 Lead Bytes  |             |              |              |
+|   `3AAA`   | ML-DSA-44 non-transferable public verification key [[FIPS204](#FIPS204)] |      4      |              |      1756      |
+|   `3AAB`   | ML-DSA-44 public verification key [[FIPS204](#FIPS204)] |      4      |              |      1756      |
+|   `3AAC`   | ML-DSA-87 signature [[FIPS204](#FIPS204)] |      4      |              |      6176      |
 |   `4A`     | String Base64 Only Lead Size 0      |      4      |      2        |            |
 |   `5A`     | String Base64 Only Lead Size 1      |      4      |      2        |            |
 |   `6A`     | String Base64 Only Lead Size 2      |      4      |      2        |            |
@@ -1074,17 +1093,43 @@ A compliant KERI/ACDC genus MUST have the following codes in its contextual inde
 |    `B#`   | Ed25519 indexed signature current only |      2      |       1      |       0      |      88      |
 |    `C#`   | ECDSA secp256k1 indexed sig both same |      2      |       1      |       0      |      88      |
 |    `D#`   | ECDSA secp256k1 indexed sig current only |      2      |       1      |       0      |      88      |
+|  `E#`  | ECDSA secp256r1 indexed sig both same |      2      |       1      |       0      |      88     |
+|  `F#`  | ECDSA secp256r1 indexed sig current only |      2      |       1      |       0      |      88     |
+|  `G#`  | ML-DSA-87 indexed sig both same |      2      |       1      |       0      |      6172     |
+|  `H#`  | ML-DSA-87 indexed sig current only |      2      |       1      |       0      |      6172     |
 |           | Indexed Four Character Codes       |             |              |              |              |
 |   `0A##`  | Ed448 indexed signature  dual          |      4      |       1      |       1      |      156     |
 |   `0B##`  | Ed448 indexed signature current only   |      4      |       1      |       1      |      156     |
+|  `0C##`  | ECDSA secp384r1 indexed signature dual |      4      |       1      |       1      |      132     |
+|  `0D##`  | ECDSA secp384r1 indexed signature current only |      4      |       1      |       1      |      132     |
+|  `0E##`  | ECDSA secp521r1 indexed signature dual |      4      |       1      |       1      |      180     |
+|  `0F##`  | ECDSA secp521r1 indexed signature current only |      4      |       1      |       1      |      180     |
+|  `0G##`  | ML-DSA-65 indexed signature dual |      4      |       1      |       1      |      4416     |
+|  `0H##`  | ML-DSA-65 indexed signature current only |      4      |       1      |       1      |      4416     |
+|           | Indexed Four Character Codes with 1 Lead Byte |             |              |              |              |
+|  `1A##`  | ML-DSA-44 indexed signature dual |      4      |       1      |       1      |      3232     |
+|  `1B##`  | ML-DSA-44 indexed signature current only |      4      |       1      |       1      |      3232     |
 |           | Indexed Six Character Codes        |             |              |              |              |
 | `2A####`  | Ed25519 indexed sig big dual           |      6      |       2      |       2      |      92      |
 | `2B####`  | Ed25519 indexed sig big current only   |      6      |       2      |       2      |      92      |
 | `2C####`  | ECDSA secp256k1 indexed sig big dual   |      6      |       2      |       2      |      92      |
 | `2D####`  | ECDSA secp256k1 idx sig big current only  |      6      |       2      |       2      |      92      |
+|  `2E####`  | ECDSA secp256r1 indexed sig big dual |      6      |       2      |       2      |      92     |
+|  `2F####`  | ECDSA secp256r1 indexed sig big current only |      6      |       2      |       2      |      92     |
+|  `2G####`  | ML-DSA-87 indexed sig big dual |      6      |       2      |       2      |      6176     |
+|  `2H####`  | ML-DSA-87 indexed sig big current only |      6      |       2      |       2      |      6176     |
 |           | Indexed Eight Character Codes      |             |              |              |              |
 |`3A######` | Ed448 indexed signature big dual      |      8      |       3      |       3      |      160     |
 |`3B######` | Ed448 indexed signature big current only |      8      |       3      |       3      |      160     |
+|  `3C######`  | ECDSA secp384r1 indexed signature big dual |      8      |       3      |       3      |      136     |
+|  `3D######`  | ECDSA secp384r1 indexed signature big current only |      8      |       3      |       3      |      136     |
+|  `3E######`  | ECDSA secp521r1 indexed signature big dual |      8      |       3      |       3      |      184     |
+|  `3F######`  | ECDSA secp521r1 indexed signature big current only |      8      |       3      |       3      |      184     |
+|  `3G######`  | ML-DSA-65 indexed signature big dual |      8      |       3      |       3      |      4420     |
+|  `3H######`  | ML-DSA-65 indexed signature big current only |      8      |       3      |       3      |      4420     |
+|           | Indexed Eight Character Codes with 1 Lead Byte |             |              |              |              |
+|  `4A######`  | ML-DSA-44 indexed signature big dual |      8      |       3      |       3      |      3236     |
+|  `4B######`  | ML-DSA-44 indexed signature big current only |      8      |       3      |       3      |      3236     |
 
 Legend:
 
@@ -1097,6 +1142,19 @@ Legend:
 | `fn` | First seen number |
 | `idx` | Index |
 | `dt` | DateTime |
+
+#### Encoding notes for Ed448, ECDSA P-384 and P-521, and ML-DSA
+
+These notes are informative. They describe the encodings of the reference implementation (keripy).
+
+- **Ed448** [[RFC8032](#RFC8032)]: the private key seed (`1AAQ`) is the 57-byte value RFC 8032 defines. Signatures are pure Ed448 with an empty context, 114 bytes. X448 seeds (`K`) and public keys (`L`) are 56 bytes.
+- **ECDSA P-384 and P-521** [[FIPS186-5](#FIPS186-5)]:
+  - the seed is the private scalar, big-endian (48 bytes for P-384, 66 bytes for P-521, the top 7 bits zero);
+  - the public key is the SEC 1 compressed point [[SEC1](#SEC1)] (49 and 67 bytes);
+  - a signature is the fixed-size concatenation r‖s (96 and 132 bytes);
+  - messages are hashed with SHA-384 for P-384 and SHA-512 for P-521;
+  - whether s must be canonical (low) is left to issue #187, which covers every ECDSA code.
+- **ML-DSA** [[FIPS204](#FIPS204)]: the private key seed is the 32-byte seed ξ from which FIPS 204 derives the key pair. Signatures are pure ML-DSA with an empty context: 2420, 3309 and 4627 bytes for ML-DSA-44, -65 and -87. Each parameter set has a transferable and a non-transferable public key code.
 
 #### Examples
 
@@ -1530,6 +1588,14 @@ To elaborate, a post-quantum attack that may practically invert the one-way publ
 <a id="JSON">23</a><a id="ref23"></a>. IETF <a id="RFC8259">RFC-8259</a> [JSON](https://www.rfc-editor.org/rfc/rfc8259.txt). T. Bray, Ed. 2017-12. Status:  Standards Track
 
 <a id="BLAKE3">24</a><a id="ref24"></a>. Blake3 Specification [Blake3](https://github.com/BLAKE3-team/BLAKE3-specs). J. O’Connor; J-P. Aumasson; S. Neves ; Z. Wilcox-O’Hearn.  Version 20211102173700.
+
+<a id="FIPS204">25</a><a id="ref25"></a>. FIPS 204, Module-Lattice-Based Digital Signature Standard. National Institute of Standards and Technology, August 2024. https://doi.org/10.6028/NIST.FIPS.204
+
+<a id="FIPS186-5">26</a><a id="ref26"></a>. FIPS 186-5, Digital Signature Standard (DSS). National Institute of Standards and Technology, February 2023. https://doi.org/10.6028/NIST.FIPS.186-5
+
+<a id="SEC1">27</a><a id="ref27"></a>. SEC 1: Elliptic Curve Cryptography, Version 2.0. Standards for Efficient Cryptography Group, May 2009. https://www.secg.org/sec1-v2.pdf
+
+<a id="RFC8032">28</a><a id="ref28"></a>. RFC 8032, Edwards-Curve Digital Signature Algorithm (EdDSA). S. Josefsson, I. Liusvaara, January 2017. https://www.rfc-editor.org/rfc/rfc8032
 
 ### Informative section
 
