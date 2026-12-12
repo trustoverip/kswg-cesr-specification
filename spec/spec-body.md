@@ -1047,6 +1047,18 @@ A compliant KERI/ACDC genus MUST have the following codes in its Primitive and C
 |   `1AAv`   | SLH-DSA-SHAKE-192s signature [[FIPS205](#FIPS205)] |      4      |              |      21636      |
 |   `1AAw`   | SLH-DSA-SHA2-192f signature [[FIPS205](#FIPS205)] |      4      |              |      47556      |
 |   `1AAx`   | SLH-DSA-SHAKE-192f signature [[FIPS205](#FIPS205)] |      4      |              |      47556      |
+|   `1AAy`   | SLH-DSA-SHA2-128-24 private key seed [[SP800-230](#SP800-230)] |      4      |              |      68      |
+|   `1AAz`   | SLH-DSA-SHAKE-128-24 private key seed [[SP800-230](#SP800-230)] |      4      |              |      68      |
+|   `1AA0`   | SLH-DSA-SHA2-192-24 private key seed [[SP800-230](#SP800-230)] |      4      |              |      100      |
+|   `1AA1`   | SLH-DSA-SHAKE-192-24 private key seed [[SP800-230](#SP800-230)] |      4      |              |      100      |
+|   `1AA2`   | SLH-DSA-SHA2-256-24 private key seed [[SP800-230](#SP800-230)] |      4      |              |      132      |
+|   `1AA3`   | SLH-DSA-SHAKE-256-24 private key seed [[SP800-230](#SP800-230)] |      4      |              |      132      |
+|   `1AA4`   | SLH-DSA-SHA2-192-24 non-transferable public verification key [[SP800-230](#SP800-230)] |      4      |              |      68      |
+|   `1AA5`   | SLH-DSA-SHA2-192-24 public verification key [[SP800-230](#SP800-230)] |      4      |              |      68      |
+|   `1AA6`   | SLH-DSA-SHAKE-192-24 non-transferable public verification key [[SP800-230](#SP800-230)] |      4      |              |      68      |
+|   `1AA7`   | SLH-DSA-SHAKE-192-24 public verification key [[SP800-230](#SP800-230)] |      4      |              |      68      |
+|   `1AA8`   | SLH-DSA-SHA2-192-24 signature [[SP800-230](#SP800-230)] |      4      |              |      10340      |
+|   `1AA9`   | SLH-DSA-SHAKE-192-24 signature [[SP800-230](#SP800-230)] |      4      |              |      10340      |
 |            |  Basic Four Character Codes with 1 Lead Byte  |             |              |              |
 |   `2AAA`   | ML-DSA-44 private key seed [[FIPS204](#FIPS204)] |      4      |              |      48      |
 |   `2AAB`   | ML-DSA-44 signature [[FIPS204](#FIPS204)] |      4      |              |      3232      |
@@ -1068,6 +1080,10 @@ A compliant KERI/ACDC genus MUST have the following codes in its Primitive and C
 |   `2AAR`   | SLH-DSA-SHAKE-256s signature [[FIPS205](#FIPS205)] |      4      |              |      39728      |
 |   `2AAS`   | SLH-DSA-SHA2-256f signature [[FIPS205](#FIPS205)] |      4      |              |      66480      |
 |   `2AAT`   | SLH-DSA-SHAKE-256f signature [[FIPS205](#FIPS205)] |      4      |              |      66480      |
+|   `2AAU`   | SLH-DSA-SHA2-128-24 non-transferable public verification key [[SP800-230](#SP800-230)] |      4      |              |      48      |
+|   `2AAV`   | SLH-DSA-SHA2-128-24 public verification key [[SP800-230](#SP800-230)] |      4      |              |      48      |
+|   `2AAW`   | SLH-DSA-SHAKE-128-24 non-transferable public verification key [[SP800-230](#SP800-230)] |      4      |              |      48      |
+|   `2AAX`   | SLH-DSA-SHAKE-128-24 public verification key [[SP800-230](#SP800-230)] |      4      |              |      48      |
 |            |  Basic Four Character Codes with 2 Lead Bytes  |             |              |              |
 |   `3AAA`   | ML-DSA-44 non-transferable public verification key [[FIPS204](#FIPS204)] |      4      |              |      1756      |
 |   `3AAB`   | ML-DSA-44 public verification key [[FIPS204](#FIPS204)] |      4      |              |      1756      |
@@ -1080,6 +1096,14 @@ A compliant KERI/ACDC genus MUST have the following codes in its Primitive and C
 |   `3AAI`   | SLH-DSA-SHA2-256f public verification key [[FIPS205](#FIPS205)] |      4      |              |      92      |
 |   `3AAJ`   | SLH-DSA-SHAKE-256f non-transferable public verification key [[FIPS205](#FIPS205)] |      4      |              |      92      |
 |   `3AAK`   | SLH-DSA-SHAKE-256f public verification key [[FIPS205](#FIPS205)] |      4      |              |      92      |
+|   `3AAL`   | SLH-DSA-SHA2-256-24 non-transferable public verification key [[SP800-230](#SP800-230)] |      4      |              |      92      |
+|   `3AAM`   | SLH-DSA-SHA2-256-24 public verification key [[SP800-230](#SP800-230)] |      4      |              |      92      |
+|   `3AAN`   | SLH-DSA-SHAKE-256-24 non-transferable public verification key [[SP800-230](#SP800-230)] |      4      |              |      92      |
+|   `3AAO`   | SLH-DSA-SHAKE-256-24 public verification key [[SP800-230](#SP800-230)] |      4      |              |      92      |
+|   `3AAP`   | SLH-DSA-SHA2-128-24 signature [[SP800-230](#SP800-230)] |      4      |              |      5148      |
+|   `3AAQ`   | SLH-DSA-SHAKE-128-24 signature [[SP800-230](#SP800-230)] |      4      |              |      5148      |
+|   `3AAR`   | SLH-DSA-SHA2-256-24 signature [[SP800-230](#SP800-230)] |      4      |              |      19932      |
+|   `3AAS`   | SLH-DSA-SHAKE-256-24 signature [[SP800-230](#SP800-230)] |      4      |              |      19932      |
 |   `4A`     | String Base64 Only Lead Size 0      |      4      |      2        |            |
 |   `5A`     | String Base64 Only Lead Size 1      |      4      |      2        |            |
 |   `6A`     | String Base64 Only Lead Size 2      |      4      |      2        |            |
@@ -1145,6 +1169,14 @@ A compliant KERI/ACDC genus MUST have the following codes in its contextual inde
 |  `F#`  | ECDSA secp256r1 indexed sig current only |      2      |       1      |       0      |      88     |
 |  `G#`  | ML-DSA-87 indexed sig both same |      2      |       1      |       0      |      6172     |
 |  `H#`  | ML-DSA-87 indexed sig current only |      2      |       1      |       0      |      6172     |
+|  `I#`  | SLH-DSA-SHA2-128-24 indexed signature dual |      2      |       1      |       0      |      5144     |
+|  `J#`  | SLH-DSA-SHA2-128-24 indexed signature current only |      2      |       1      |       0      |      5144     |
+|  `K#`  | SLH-DSA-SHAKE-128-24 indexed signature dual |      2      |       1      |       0      |      5144     |
+|  `L#`  | SLH-DSA-SHAKE-128-24 indexed signature current only |      2      |       1      |       0      |      5144     |
+|  `M#`  | SLH-DSA-SHA2-256-24 indexed signature dual |      2      |       1      |       0      |      19928     |
+|  `N#`  | SLH-DSA-SHA2-256-24 indexed signature current only |      2      |       1      |       0      |      19928     |
+|  `O#`  | SLH-DSA-SHAKE-256-24 indexed signature dual |      2      |       1      |       0      |      19928     |
+|  `P#`  | SLH-DSA-SHAKE-256-24 indexed signature current only |      2      |       1      |       0      |      19928     |
 |           | Indexed Four Character Codes       |             |              |              |              |
 |   `0A##`  | Ed448 indexed signature  dual          |      4      |       1      |       1      |      156     |
 |   `0B##`  | Ed448 indexed signature current only   |      4      |       1      |       1      |      156     |
@@ -1166,6 +1198,10 @@ A compliant KERI/ACDC genus MUST have the following codes in its contextual inde
 |  `0R##`  | SLH-DSA-SHA2-192f indexed signature current only |      4      |       1      |       1      |      47556     |
 |  `0S##`  | SLH-DSA-SHAKE-192f indexed signature dual |      4      |       1      |       1      |      47556     |
 |  `0T##`  | SLH-DSA-SHAKE-192f indexed signature current only |      4      |       1      |       1      |      47556     |
+|  `0U##`  | SLH-DSA-SHA2-192-24 indexed signature dual |      4      |       1      |       1      |      10340     |
+|  `0V##`  | SLH-DSA-SHA2-192-24 indexed signature current only |      4      |       1      |       1      |      10340     |
+|  `0W##`  | SLH-DSA-SHAKE-192-24 indexed signature dual |      4      |       1      |       1      |      10340     |
+|  `0X##`  | SLH-DSA-SHAKE-192-24 indexed signature current only |      4      |       1      |       1      |      10340     |
 |           | Indexed Four Character Codes with 1 Lead Byte |             |              |              |              |
 |  `1A##`  | ML-DSA-44 indexed signature dual |      4      |       1      |       1      |      3232     |
 |  `1B##`  | ML-DSA-44 indexed signature current only |      4      |       1      |       1      |      3232     |
@@ -1190,6 +1226,14 @@ A compliant KERI/ACDC genus MUST have the following codes in its contextual inde
 |  `2F####`  | ECDSA secp256r1 indexed sig big current only |      6      |       2      |       2      |      92     |
 |  `2G####`  | ML-DSA-87 indexed sig big dual |      6      |       2      |       2      |      6176     |
 |  `2H####`  | ML-DSA-87 indexed sig big current only |      6      |       2      |       2      |      6176     |
+|  `2I####`  | SLH-DSA-SHA2-128-24 indexed signature big dual |      6      |       2      |       2      |      5148     |
+|  `2J####`  | SLH-DSA-SHA2-128-24 indexed signature big current only |      6      |       2      |       2      |      5148     |
+|  `2K####`  | SLH-DSA-SHAKE-128-24 indexed signature big dual |      6      |       2      |       2      |      5148     |
+|  `2L####`  | SLH-DSA-SHAKE-128-24 indexed signature big current only |      6      |       2      |       2      |      5148     |
+|  `2M####`  | SLH-DSA-SHA2-256-24 indexed signature big dual |      6      |       2      |       2      |      19932     |
+|  `2N####`  | SLH-DSA-SHA2-256-24 indexed signature big current only |      6      |       2      |       2      |      19932     |
+|  `2O####`  | SLH-DSA-SHAKE-256-24 indexed signature big dual |      6      |       2      |       2      |      19932     |
+|  `2P####`  | SLH-DSA-SHAKE-256-24 indexed signature big current only |      6      |       2      |       2      |      19932     |
 |           | Indexed Eight Character Codes      |             |              |              |              |
 |`3A######` | Ed448 indexed signature big dual      |      8      |       3      |       3      |      160     |
 |`3B######` | Ed448 indexed signature big current only |      8      |       3      |       3      |      160     |
@@ -1211,6 +1255,10 @@ A compliant KERI/ACDC genus MUST have the following codes in its contextual inde
 |  `3R######`  | SLH-DSA-SHA2-192f indexed signature big current only |      8      |       3      |       3      |      47560     |
 |  `3S######`  | SLH-DSA-SHAKE-192f indexed signature big dual |      8      |       3      |       3      |      47560     |
 |  `3T######`  | SLH-DSA-SHAKE-192f indexed signature big current only |      8      |       3      |       3      |      47560     |
+|  `3U######`  | SLH-DSA-SHA2-192-24 indexed signature big dual |      8      |       3      |       3      |      10344     |
+|  `3V######`  | SLH-DSA-SHA2-192-24 indexed signature big current only |      8      |       3      |       3      |      10344     |
+|  `3W######`  | SLH-DSA-SHAKE-192-24 indexed signature big dual |      8      |       3      |       3      |      10344     |
+|  `3X######`  | SLH-DSA-SHAKE-192-24 indexed signature big current only |      8      |       3      |       3      |      10344     |
 |           | Indexed Eight Character Codes with 1 Lead Byte |             |              |              |              |
 |  `4A######`  | ML-DSA-44 indexed signature big dual |      8      |       3      |       3      |      3236     |
 |  `4B######`  | ML-DSA-44 indexed signature big current only |      8      |       3      |       3      |      3236     |
@@ -1252,6 +1300,7 @@ These notes are informative. They describe the encodings of the reference implem
   - whether s must be canonical (low) is left to issue #187, which covers every ECDSA code.
 - **ML-DSA** [[FIPS204](#FIPS204)]: the private key seed is the 32-byte seed ξ from which FIPS 204 derives the key pair. Signatures are pure ML-DSA with an empty context: 2420, 3309 and 4627 bytes for ML-DSA-44, -65 and -87. Each parameter set has a transferable and a non-transferable public key code.
 - **SLH-DSA** [[FIPS205](#FIPS205)], all twelve parameter sets (SHA2 and SHAKE; 128, 192 and 256; small and fast): the private key seed is SK.seed‖SK.prf‖PK.seed, the 3n bytes from which FIPS 205 derives the key pair (48, 72 or 96 bytes); the public key is PK.seed‖PK.root (32, 48 or 64 bytes). Signatures are pure SLH-DSA with an empty context: 7856 and 17088 bytes for the 128s and 128f sets, 16224 and 35664 for 192s and 192f, 29792 and 49856 for 256s and 256f. A signer MAY use the hedged or the deterministic variant; verification is the same. Each parameter set has a transferable and a non-transferable public key code.
+- **SLH-DSA limited-signature sets** [[SP800-230](#SP800-230)]: the six `-24` sets (SHA2 and SHAKE at 128, 192 and 256) of NIST SP 800-230, an initial public draft, have the same seed and public key sizes as the FIPS 205 sets and signatures of 3856, 7752 and 14944 bytes. A key MUST NOT sign more than 2^24 times. A pre-rotated KERI signing key signs only a few events, but a witness signs a receipt for every event it witnesses, so a witness key may need a FIPS 205 set instead. If the final SP 800-230 changes these parameters, these codes change with it.
 
 #### Examples
 
@@ -1722,6 +1771,8 @@ To elaborate, a post-quantum attack that may practically invert the one-way publ
 <a id="Latin1">14</a><a id="ref14"></a>. Latin1 https://en.wikipedia.org/wiki/ISO/IEC_8859-1
 
 <a id="STOMP">15</a><a id="ref15"></a>. Simple Text Oriented Messaging Protocol, STOMP, https://stomp.github.io
+
+<a id="SP800-230">30</a><a id="ref30"></a>. NIST SP 800-230 (Initial Public Draft), Additional SLH-DSA Parameter Sets for Limited-Signature Use Cases. Q. Dang, D. Moody. National Institute of Standards and Technology, April 2026. https://doi.org/10.6028/NIST.SP.800-230.ipd
 
 <a id="Nathan-NDM14">17</a><a id="ref17"></a>. Analysis of the Effect of Core Affinity on High-Throughput Flows, Affinity, https://crd.lbl.gov/assets/Uploads/Nathan-NDM14.pdf
 
