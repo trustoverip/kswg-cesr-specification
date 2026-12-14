@@ -689,6 +689,8 @@ For 64-byte signatures, the Ed25519 and ECDSA secp256k1 schemes have entries in 
 
 A new signature scheme based on Ed448 with 114-byte signatures is also supported. These signatures have a pad size of zero, so they require a four-character text code. The first character is the selector `0`, the second character is the type with 64 values, and the last two characters each provide a one-character index as a Base64 encoded integer with 64 different values. A big Version code consumes eight characters with one character for the selector, one for the type, and three for each of the dual indices.
 
+Some signatures have a raw size congruent to 2 modulo 3, such as ML-DSA-44 at 2,420 bytes. The schemes above have no lead bytes, so they can encode only a raw size congruent to 0 (selectors `0` and `3`) or 1 (`[A-Z,a-z]` and `2`) modulo 3. The `1` and `4` schemes close that gap with one lead byte each, in the same way that the `2` selector of the basic four-character fixed tables adds a lead byte to the `1` scheme. The `1` scheme is a four-character code like `0`: one selector character, one type character, and a one-character Index and Ondex. The `4` scheme is an eight-character code like `3`: one selector character, one type character, and a three-character Index and Ondex. With them, any raw size can be indexed: a multiple of 3 with `0` or `3`, a raw size congruent to 1 modulo 3 with a letter selector or `2`, and one congruent to 2 modulo 3 with `1` or `4`. No indexed scheme needs two lead bytes.
+
 ##### Indexed code table
 
 The associated indexed schemes are provided in the following table:
@@ -698,8 +700,10 @@ The associated indexed schemes are provided in the following table:
 |           |            |             |             |           |            |          |               |
 |`[A-Z,a-z]`|  `1*`      |     1       |      0      |      2    |      0     |      2   |         `$#&&`|
 |     `0`   |   1        |     1       |      1      |      4    |      0     |      0   |     `0$##&&&&`|
+|     `1`   |   1        |     1       |      1      |      4    |      1     |      1   |     `1$##%&&&`|
 |     `2`   |   1        |     2       |      2      |      6    |      0     |      2   |   `2$####&&&&`|
-|     `3`   |   1        |     3       |      3      |      6    |      0     |      0   | `3$######&&&&`|
+|     `3`   |   1        |     3       |      3      |      8    |      0     |      0   | `3$######&&&&`|
+|     `4`   |   1        |     3       |      3      |      8    |      1     |      1   | `4$######%&&&`|
 
 ##### Encoding scheme format symbol table
 
